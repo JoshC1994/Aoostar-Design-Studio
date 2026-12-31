@@ -1,0 +1,52 @@
+{
+  "name": "aoostar-design-studio",
+  "private": false,
+  "version": "1.0.5",
+  "description": "Local-first Dockerized Unraid telemetry monitor and 960x376 secondary USB LCD studio for Aoostar NAS hardware.",
+  "author": "JoshC1994",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/JoshC1994/Aoostar-Design-Studio.git"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "tsx server.ts",
+    "build:client": "vite build",
+    "build:server": "esbuild server.ts --bundle --platform=node --format=esm --packages=external --outfile=dist-server/server.mjs",
+    "build": "npm run build:client && npm run build:server",
+    "start": "node dist-server/server.mjs",
+    "preview": "vite preview",
+    "clean": "rm -rf dist dist-server server.js",
+    "lint": "tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts"
+  },
+  "dependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/omggif": "^1.0.5",
+    "@types/plotly.js-dist-min": "^2.3.4",
+    "@vitejs/plugin-react": "^6.1.1",
+    "apexcharts": "^8.10.1",
+    "express": "^4.21.2",
+    "lucide-react": "^0.546.0",
+    "motion": "^12.23.24",
+    "omggif": "^1.0.10",
+    "plotly.js-basic-dist-min": "^4.3.1",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1",
+    "vite": "^8.3.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "autoprefixer": "^10.4.21",
+    "esbuild": "^0.28.2",
+    "tailwindcss": "^4.3.3",
+    "tsx": "^4.21.0",
+    "typescript": "^7.0.2"
+  }
+}

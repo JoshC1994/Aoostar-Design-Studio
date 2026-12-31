@@ -1,0 +1,53 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>aoostar-design-studio</Name>
+  <Repository>ghcr.io/joshc1994/aoostar-design-studio:latest</Repository>
+  <Registry>https://github.com/JoshC1994/Aoostar-Design-Studio/pkgs/container/aoostar-design-studio</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/JoshC1994/Aoostar-Design-Studio/issues</Support>
+  <Project>https://github.com/JoshC1994/Aoostar-Design-Studio</Project>
+  <License>MIT</License>
+  <Overview>Open-source, local-first 960x376 USB-UART secondary LCD designer and multi-OS telemetry dashboard for Aoostar NAS hardware (WTR MAX and GEM12+ PRO, USB ID 0416:90A1). Replaces proprietary OEM Windows software with zero cloud dependencies.
+
+Key features:
+- Visual drag-and-drop 960x376 screen designer with Blank, Saved, and ready-made Templates plus 20 themes (OEM Light, Dark Obsidian, Cyberpunk, Synthwave, Glacier, Motorsport, and more)
+- Selectable dual charting engines: Plotly.js (MIT) and ApexCharts with editable custom JSON layouts and live metric bindings
+- Live Docker containers with 45+ built-in app icons, unhealthy/stopped container surfacing, KVM/libvirt VMs, active users, and update-ready flags
+- Accurate Unraid disk standby detection with optional sleep-when-HDDs-spun-down, wake-on-network thresholds, and sleep schedules
+- Smooth animated GIF playback, luminance boost, sub-1-second diff-cached streaming, and Home Assistant or TrueNAS SCALE / HexOS WebSocket API integration
+- Local username/password login (default admin/admin on LAN, changeable in Settings &gt; Security) with optional API token
+
+Note: Access to the Docker socket allows full control of Docker even if mounted read-only. Omit that path if you do not need container stats. The display protocol is reverse engineered from vendor software (credit to zehnm/aoostar-rs); use at your own risk.</Overview>
+  <Category>Tools:System</Category>
+  <ExtraSearchTerms>aoostar lcd display screen panel wtr max gem12 nas dashboard plotly apexcharts truenas hexos design studio</ExtraSearchTerms>
+  <MinVer>6.12.0</MinVer>
+  <WebUI>http://[IP]:[PORT:3000]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/JoshC1994/Aoostar-Design-Studio/main/templates/aoostar-design-studio.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/JoshC1994/Aoostar-Design-Studio/main/icon.png</Icon>
+  <ExtraParams>--device=/dev/ttyACM0:/dev/ttyACM0 --group-add=20</ExtraParams>
+  <PostArgs/>
+  <CPUset/>
+  <DateInstalled/>
+  <DonateText>Support Aoostar Design Studio development</DonateText>
+  <DonateLink>https://buymeacoffee.com/M50wCmpncp</DonateLink>
+  <Requires>An Aoostar secondary USB-UART display (/dev/ttyACM0, VID 0x0416 PID 0x90A1). Works standalone in preview mode even if no display is attached.</Requires>
+  <Config Name="WebUI Port" Target="3000" Default="3000" Mode="tcp" Description="Web interface port for Aoostar Design Studio" Type="Port" Display="always" Required="true" Mask="false">3000</Config>
+  <Config Name="Config &amp; Custom Media" Target="/app/data" Default="/mnt/user/appdata/aoostar-design-studio" Mode="rw" Description="Persistent configuration (0600), hashed credentials (credentials.json), saved screens, and uploaded media (ownership automatically repaired on startup)" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/aoostar-design-studio</Config>
+  <Config Name="Docker Socket (Optional)" Target="/var/run/docker.sock" Default="/var/run/docker.sock" Mode="ro" Description="Read-only Docker socket for live container metrics (or point DOCKER_HOST at a socket proxy). Omit if not needed." Type="Path" Display="always" Required="false" Mask="false">/var/run/docker.sock</Config>
+  <Config Name="Unraid emhttp State" Target="/var/local/emhttp" Default="/var/local/emhttp" Mode="ro" Description="Read-only Unraid array, disk temperature, spindown, and user state" Type="Path" Display="always" Required="false" Mask="false">/var/local/emhttp</Config>
+  <Config Name="Hardware Sensors (hwmon)" Target="/sys/class/hwmon" Default="/sys/class/hwmon" Mode="ro" Description="Read-only Linux thermal and fan sensor paths" Type="Path" Display="advanced" Required="false" Mask="false">/sys/class/hwmon</Config>
+  <Config Name="Libvirt VM Configs (Optional)" Target="/host/etc/libvirt/qemu" Default="/etc/libvirt/qemu" Mode="ro" Description="Read-only KVM/libvirt VM XML definitions for VM list discovery on Unraid" Type="Path" Display="advanced" Required="false" Mask="false">/etc/libvirt/qemu</Config>
+  <Config Name="Unraid Docker Update Status (Optional)" Target="/host/var/lib/docker/unraid-update-status.json" Default="/var/lib/docker/unraid-update-status.json" Mode="ro" Description="Read-only Unraid Docker update status file for update-ready badges and entities" Type="Path" Display="advanced" Required="false" Mask="false">/var/lib/docker/unraid-update-status.json</Config>
+  <Config Name="Enable Serial Writes" Target="AOOSTAR_ENABLE_SERIAL_WRITES" Default="false|true" Mode="" Description="Safety gate: set to true only after validating Dry Run on the Diagnostics tab" Type="Variable" Display="always" Required="false" Mask="false">false</Config>
+  <Config Name="Runtime UID (Optional)" Target="AOOSTAR_UID" Default="1000" Mode="" Description="Non-root UID for the Node process after /app/data ownership repair (default 1000)" Type="Variable" Display="advanced" Required="false" Mask="false">1000</Config>
+  <Config Name="Runtime GID (Optional)" Target="AOOSTAR_GID" Default="1000" Mode="" Description="Non-root GID for the Node process after /app/data ownership repair (default 1000)" Type="Variable" Display="advanced" Required="false" Mask="false">1000</Config>
+  <Config Name="Admin Username (Optional Override)" Target="AOOSTAR_ADMIN_USER" Default="" Mode="" Description="Optional static login username (defaults to admin when AOOSTAR_ADMIN_PASSWORD is unset)" Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Admin Password (Optional Override)" Target="AOOSTAR_ADMIN_PASSWORD" Default="" Mode="" Description="Optional static login password overriding data/credentials.json and disabling the default admin/admin credentials" Type="Variable" Display="advanced" Required="false" Mask="true"/>
+  <Config Name="API Token for Scripts (Optional)" Target="AOOSTAR_API_TOKEN" Default="" Mode="" Description="Optional Bearer token for automation scripts (also creatable/rotatable in Settings &gt; Security)" Type="Variable" Display="advanced" Required="false" Mask="true"/>
+  <Config Name="Allow Default Password Publicly" Target="AOOSTAR_ALLOW_DEFAULT_PASSWORD_PUBLIC" Default="false|true" Mode="" Description="Allow default admin/admin login from non-private IPs (not recommended; change password in Settings &gt; Security instead)" Type="Variable" Display="advanced" Required="false" Mask="false">false</Config>
+  <Config Name="Allowed Reverse Proxy Hosts" Target="AOOSTAR_ALLOWED_HOSTS" Default="" Mode="" Description="Comma-separated Host headers allowed when accessed behind a reverse proxy (e.g. lcd.home.arpa)" Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Trust Reverse Proxy Headers" Target="AOOSTAR_TRUST_PROXY" Default="false|true" Mode="" Description="Set to true when running behind Nginx Proxy Manager, SWAG, or Unraid reverse proxy" Type="Variable" Display="advanced" Required="false" Mask="false">false</Config>
+</Container>

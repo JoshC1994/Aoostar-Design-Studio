@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CommunityApplications>
+  <Profile>JoshC1994 builds local-first, open-source Unraid hardware utilities and display tools, including Aoostar Design Studio — a visual 960x376 USB-UART secondary LCD designer and multi-OS telemetry dashboard for Aoostar NAS hardware designed to replace proprietary OEM software with zero cloud dependencies.</Profile>
+  <Icon>https://raw.githubusercontent.com/JoshC1994/Aoostar-Design-Studio/main/icon.png</Icon>
+  <WebPage>https://github.com/JoshC1994/Aoostar-Design-Studio</WebPage>
+  <Forum>https://forums.unraid.net/</Forum>
+  <DonateLink>https://buymeacoffee.com/M50wCmpncp</DonateLink>
+  <DonateText>Support Aoostar Design Studio development</DonateText>
+</CommunityApplications>
